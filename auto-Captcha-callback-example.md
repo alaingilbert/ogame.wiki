@@ -5,7 +5,7 @@ params := ogame.Params{
     Password:        password,
     Lang:            language,
     AutoLogin:       false,
-    CaptchaCallback: ogame.NinjaSolver("xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"),
+    CaptchaCallback: ogame.NinjaSolver("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
 }
 bot, _ := ogame.NewWithParams(params)
 err := bot.Login()
