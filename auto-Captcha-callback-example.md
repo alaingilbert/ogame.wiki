@@ -16,7 +16,7 @@ params := ogame.Params{
 
         req, _ := http.NewRequest(http.MethodPost, "https://www.ogame.ninja/api/v1/captcha/solve", body)
         req.Header.Add("Content-Type", writer.FormDataContentType())
-        req.Header.Set("NJA_LIC_UUID", "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
+        req.Header.Set("NJA_API_KEY", "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx")
         resp, _ := http.DefaultClient.Do(req)
         defer resp.Body.Close()
         if resp.StatusCode != 200 {
