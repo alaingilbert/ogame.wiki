@@ -16,3 +16,9 @@ there types are now in the `wrapper` package, so you need to import:
 and use them as `wrapper.New` `wrapper.NewWithParams` `wrapper.NewNoLogin` `wrapper.Celestial` `wrapper.Planet` `wrapper.Moon` `wrapper.Wrapper`
 
 That's mostly it. Everything should work as it was before after these changes.
+
+-----
+
+Both `ogame` and `wrapper` packages have `Celestial` interface and `Planet`/`Moon` type.
+The difference is that the `ogame.Planet`/`ogame.Moon`/`ogame.Celestial` only contains "data" information,
+while the `wrapper.Planet`/`wrapper.Moon`/`wrapper.Celestial` are able to call methods on them such as `myPlanet.BuildBuilding(ogame.MetalMine)
