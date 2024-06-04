@@ -1,6 +1,7 @@
 Added to the wrapper interface:
 
 ```go
+GetLfBonuses() (ogame.LfBonuses, error)
 GetCachedLfBonuses() (ogame.LfBonuses, error)
 ```
 
