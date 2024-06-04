@@ -42,3 +42,31 @@ Public functions changes:
 -	fleetDeutSaveFactor, speed float64, universeSpeedFleet int64, ships ogame.ShipsInfos, techs ogame.Researches, characterClass ogame.CharacterClass) (secs, fuel int64) {
 +	fleetDeutSaveFactor, speed float64, universeSpeedFleet int64, ships ogame.ShipsInfos, techs ogame.Researches, lfShipBonuses ogame.LfShipBonuses, characterClass ogame.CharacterClass) (secs, fuel int64) {
 ```
+
+BaseOgameObj interface:
+
+```go
+-	ConstructionTime(nbr, universeSpeed int64, acc BuildAccelerators, hasTechnocrat, isDiscoverer bool) time.Duration
++	ConstructionTime(nbr, universeSpeed int64, acc BuildAccelerators, lfBonuses LfBonuses, class CharacterClass, hasTechnocrat bool) time.Duration
+```
+
+DefenderObj
+
+```go
+-	DefenderConstructionTime(nbr, universeSpeed int64, acc DefenseAccelerators) time.Duration
++	DefenderConstructionTime(nbr, universeSpeed int64, acc DefenseAccelerators, lfBonuses LfBonuses) time.Duration
+```
+
+Technology:
+
+```go
+-	TechnologyConstructionTime(nbr, universeSpeed int64, acc TechAccelerators, hasTechnocrat, isDiscoverer bool) time.Duration
++	TechnologyConstructionTime(nbr, universeSpeed int64, acc TechAccelerators, lfBonuses LfBonuses, class CharacterClass, hasTechnocrat bool) time.Duration
+```
+
+Building:
+
+```go
+-	BuildingConstructionTime(nbr, universeSpeed int64, acc BuildingAccelerators) time.Duration
++	BuildingConstructionTime(nbr, universeSpeed int64, acc BuildingAccelerators, lfBonuses LfBonuses) time.Duration
+```
