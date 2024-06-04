@@ -48,6 +48,9 @@ BaseOgameObj interface:
 ```go
 -	ConstructionTime(nbr, universeSpeed int64, acc BuildAccelerators, hasTechnocrat, isDiscoverer bool) time.Duration
 +	ConstructionTime(nbr, universeSpeed int64, acc BuildAccelerators, lfBonuses LfBonuses, class CharacterClass, hasTechnocrat bool) time.Duration
+
+-	GetPrice(int64) Resources
++	GetPrice(int64, LfBonuses) Resources
 ```
 
 DefenderObj
