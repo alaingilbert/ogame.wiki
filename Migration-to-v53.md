@@ -16,13 +16,13 @@ Changes to wrapper interface:
 `Ship` interface changes:
 
 ```go
--	GetCargoCapacity(techs IResearches, probeRaids, isCollector, isPioneers bool) int64
--	GetFuelConsumption(techs IResearches, fleetDeutSaveFactor float64, isGeneral bool) int64
--	GetSpeed(techs IResearches, isCollector, isGeneral bool) int64
+-	GetCargoCapacity(techs IResearches, bonus LfShipBonus, characterClass CharacterClass, multiplier float64, probeRaids bool) int64
+-	GetFuelConsumption(techs IResearches, bonus LfShipBonus, characterClass CharacterClass, fleetDeutSaveFactor float64) int64
+-	GetSpeed(techs IResearches, bonus LfShipBonus, characterClass CharacterClass) int64
 
-+	GetCargoCapacity(techs IResearches, bonus LfShipBonus, characterClass CharacterClass, multiplier float64, probeRaids bool) int64
-+	GetFuelConsumption(techs IResearches, bonus LfShipBonus, characterClass CharacterClass, fleetDeutSaveFactor float64) int64
-+	GetSpeed(techs IResearches, bonus LfShipBonus, characterClass CharacterClass) int64
++	GetCargoCapacity(techs IResearches, bonus LfBonuses, characterClass CharacterClass, multiplier float64, probeRaids bool) int64
++	GetFuelConsumption(techs IResearches, bonus LfBonuses, characterClass CharacterClass, fleetDeutSaveFactor float64) int64
++	GetSpeed(techs IResearches, bonus LfBonuses, characterClass CharacterClass) int64
 ```
 
 `ShipsInfos` changes:
