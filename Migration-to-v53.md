@@ -1,8 +1,16 @@
 Added to the wrapper interface:
 
 ```go
-GetLfBonuses() (ogame.LfBonuses, error)
-GetCachedLfBonuses() (ogame.LfBonuses, error)
++	GetLfBonuses() (ogame.LfBonuses, error)
++	GetCachedLfBonuses() (ogame.LfBonuses, error)
+```
+
+Changes to wrapper interface:
+
+```go
+-	UseDM(string, ogame.CelestialID) error
++	UseDM(ogame.DMType, ogame.CelestialID) error
+
 ```
 
 `Ship` interface changes:
