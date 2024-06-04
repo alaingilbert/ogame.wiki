@@ -1,0 +1,35 @@
+Added to the wrapper interface:
+
+```go
+GetCachedLfBonuses() (ogame.LfBonuses, error)
+```
+
+`Ship` interface changes:
+
+```go
+-	GetCargoCapacity(techs IResearches, probeRaids, isCollector, isPioneers bool) int64
+-	GetFuelConsumption(techs IResearches, fleetDeutSaveFactor float64, isGeneral bool) int64
+-	GetSpeed(techs IResearches, isCollector, isGeneral bool) int64
+
++	GetCargoCapacity(techs IResearches, bonus LfShipBonus, characterClass CharacterClass, multiplier float64, probeRaids bool) int64
++	GetFuelConsumption(techs IResearches, bonus LfShipBonus, characterClass CharacterClass, fleetDeutSaveFactor float64) int64
++	GetSpeed(techs IResearches, bonus LfShipBonus, characterClass CharacterClass) int64
+```
+
+`ShipsInfos` changes:
+
+```go
+-func (s ShipsInfos) Speed(techs Researches, isCollector, isGeneral bool) int64 {
++func (s ShipsInfos) Speed(techs Researches, lfShipBonuses LfShipBonuses, characterClass CharacterClass) int64 {
+
+-func (s ShipsInfos) Cargo(techs Researches, probeRaids, isCollector, isPioneers bool) (out int64) {
++func (s ShipsInfos) Cargo(techs Researches, bonuses LfShipBonuses, characterClass CharacterClass, multiplier float64, probeRaids bool) (out int64) {
+```
+
+Public functions changes:
+
+```go
+ func CalcFlightTime(origin, destination ogame.Coordinate, universeSize, nbSystems int64, donutGalaxy, donutSystem bool,
+-	fleetDeutSaveFactor, speed float64, universeSpeedFleet int64, ships ogame.ShipsInfos, techs ogame.Researches, characterClass ogame.CharacterClass) (secs, fuel int64) {
++	fleetDeutSaveFactor, speed float64, universeSpeedFleet int64, ships ogame.ShipsInfos, techs ogame.Researches, lfShipBonuses ogame.LfShipBonuses, characterClass ogame.CharacterClass) (secs, fuel int64) {
+```
