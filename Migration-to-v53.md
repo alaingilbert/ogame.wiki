@@ -78,8 +78,6 @@ Building:
 
 While making breaking changes, SendFleet/EnsureFleet now take a `ShipsInfos` instead of a `[]ogame.Quantifiable`
 
---
-
 wrapper.Celestial
 
 ```go
