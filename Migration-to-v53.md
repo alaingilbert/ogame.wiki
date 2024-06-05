@@ -74,6 +74,12 @@ Building:
 +	BuildingConstructionTime(nbr, universeSpeed int64, acc BuildingAccelerators, lfBonuses LfBonuses) time.Duration
 ```
 
+-----
+
+While making breaking changes, SendFleet/EnsureFleet now take a `ShipsInfos` instead of a `[]ogame.Quantifiable`
+
+--
+
 wrapper.Celestial
 
 ```go
