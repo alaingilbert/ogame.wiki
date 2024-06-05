@@ -26,10 +26,10 @@ Changes to the interfaces:
 
 ```go
 -func (s ShipsInfos) Speed(techs Researches, isCollector, isGeneral bool) int64 {
-+func (s ShipsInfos) Speed(techs Researches, lfShipBonuses LfShipBonuses, characterClass CharacterClass) int64 {
++func (s ShipsInfos) Speed(techs IResearches, lfShipBonuses LfShipBonuses, characterClass CharacterClass) int64 {
 
 -func (s ShipsInfos) Cargo(techs Researches, probeRaids, isCollector, isPioneers bool) (out int64) {
-+func (s ShipsInfos) Cargo(techs Researches, bonuses LfShipBonuses, characterClass CharacterClass, multiplier float64, probeRaids bool) (out int64) {
++func (s ShipsInfos) Cargo(techs IResearches, bonuses LfShipBonuses, characterClass CharacterClass, multiplier float64, probeRaids bool) (out int64) {
 ```
 
 `ogame.BaseOgameObj`
