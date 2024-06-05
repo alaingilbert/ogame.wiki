@@ -22,16 +22,6 @@ Changes to the interfaces:
 +   GetSpeed(techs IResearches, bonus LfBonuses, characterClass CharacterClass) int64
 ```
 
-`ogame.ShipsInfos`
-
-```go
--func (s ShipsInfos) Speed(techs Researches, isCollector, isGeneral bool) int64 {
-+func (s ShipsInfos) Speed(techs IResearches, lfShipBonuses LfShipBonuses, characterClass CharacterClass) int64 {
-
--func (s ShipsInfos) Cargo(techs Researches, probeRaids, isCollector, isPioneers bool) (out int64) {
-+func (s ShipsInfos) Cargo(techs IResearches, bonuses LfShipBonuses, characterClass CharacterClass, multiplier float64, probeRaids bool) (out int64) {
-```
-
 `ogame.BaseOgameObj`
 
 ```go
@@ -61,6 +51,16 @@ Changes to the interfaces:
 ```go
 -   BuildingConstructionTime(nbr, universeSpeed int64, acc BuildingAccelerators) time.Duration
 +   BuildingConstructionTime(nbr, universeSpeed int64, acc BuildingAccelerators, lfBonuses LfBonuses) time.Duration
+```
+
+`ogame.ShipsInfos`
+
+```go
+-func (s ShipsInfos) Speed(techs Researches, isCollector, isGeneral bool) int64 {
++func (s ShipsInfos) Speed(techs IResearches, lfShipBonuses LfShipBonuses, characterClass CharacterClass) int64 {
+
+-func (s ShipsInfos) Cargo(techs Researches, probeRaids, isCollector, isPioneers bool) (out int64) {
++func (s ShipsInfos) Cargo(techs IResearches, bonuses LfShipBonuses, characterClass CharacterClass, multiplier float64, probeRaids bool) (out int64) {
 ```
 
 Public functions changes:
